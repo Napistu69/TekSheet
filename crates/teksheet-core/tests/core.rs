@@ -550,7 +550,10 @@ fn lock_held_by_a_live_teksheet_is_respected() {
     let d = tmp("lock");
     let p = d.join("Shared.xlsx");
     std::fs::write(&p, b"x").unwrap();
-    let parent_pid = std::fs::read_to_string("/proc/self/stat").ok().and_then(|s| s.split_whitespace().nth(3).and_then(|x| x.parse::<u32>().ok())).unwrap_or(1);
+    #[cfg(unix)]
+    let parent_pid = std::os::unix::process::parent_id();
+    #[cfg(not(unix))]
+    let parent_pid = 1u32;
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| std::fs::read_to_string("/etc/hostname").map(|s| s.trim().to_string()).unwrap_or_default());
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
     let live = files::LockInfo { app: "TekSheet".into(), pid: parent_pid, host, user: "u".into(), started: now, heartbeat: now };

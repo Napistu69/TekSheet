@@ -96,11 +96,13 @@ fn me() -> LockInfo {
     LockInfo { app: "TekSheet".into(), pid: std::process::id(), host: host(), user: user(), started: now_secs(), heartbeat: now_secs() }
 }
 
-#[cfg(unix)]
+// Only Linux exposes /proc. Elsewhere we cannot tell, so we trust the heartbeat
+// (a macOS build used to read "no /proc/<pid>" as "process is dead" and steal live locks).
+#[cfg(target_os = "linux")]
 fn pid_alive(pid: u32) -> Option<bool> {
     Some(Path::new(&format!("/proc/{pid}")).exists())
 }
-#[cfg(not(unix))]
+#[cfg(not(target_os = "linux"))]
 fn pid_alive(_pid: u32) -> Option<bool> {
     None
 }
