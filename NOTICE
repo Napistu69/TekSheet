@@ -1,0 +1,47 @@
+TekSheet
+Copyright (c) 2026 Napištu / TekTribe
+Licensed under the MIT License (see LICENSE).
+
+TekSheet is built from open-source parts. Each keeps its own licence. The full
+list, with every package and its licence, is produced by
+"npm run license-audit" (scripts/license_audit.py) and saved to
+docs/license-audit.txt.
+
+Summary of the audit for 0.1.0
+------------------------------
+- 495 Rust crates (388 shipped in the app) and 115 npm packages (6 shipped).
+- No GPL, AGPL, LGPL or SSPL code. No proprietary package. No package with an
+  unknown licence.
+- Everything shipped is MIT, Apache-2.0, BSD, ISC, Zlib or Unicode-3.0, except
+  the five MPL-2.0 crates listed below.
+- Where a package offers a choice of licences, TekSheet uses it under a
+  permissive one. Example: r-efi ("MIT OR Apache-2.0 OR LGPL-2.1-or-later")
+  is used under MIT. It is only built for UEFI targets, never for the app.
+- One build tool, lru-cache (BlueOak-1.0.0, a permissive licence), is used
+  only while building the front end and is not part of the app.
+
+Main components
+---------------
+- IronCalc 0.9.1 (formula engine, .xlsx reading and writing):
+  MIT OR Apache-2.0. https://github.com/ironcalc/IronCalc
+- Tauri 2 and its plugins (app shell, dialogs, single instance, opener):
+  MIT OR Apache-2.0. https://tauri.app
+- React 19: MIT. https://react.dev
+- zip, flate2, csv, encoding_rs, chardetng, regex, chrono, serde, serde_json:
+  MIT and/or Apache-2.0 (encoding_rs also uses BSD-3-Clause data tables).
+
+Mozilla Public License 2.0 parts (shipped, unmodified)
+-------------------------------------------------------
+These are pulled in by Tauri's webview layer. MPL-2.0 is "file-level"
+copyleft: it applies only to these crates' own files, which TekSheet uses
+as-is with no changes. Their source code is available at the links below,
+as MPL-2.0 requires. Licence text: https://mozilla.org/MPL/2.0/
+
+- cssparser 0.38.0         https://github.com/servo/rust-cssparser
+- cssparser-macros 0.7.1   https://github.com/servo/rust-cssparser
+- selectors 0.41.0         https://github.com/servo/stylo
+- dtoa-short 0.3.5         https://github.com/upsuper/dtoa-short
+- option-ext 0.2.0         https://github.com/soc/option-ext
+
+lightningcss (MPL-2.0) is used only by the build tool (Vite) to process CSS.
+It is not part of the app.

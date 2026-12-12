@@ -1,0 +1,22 @@
+# Build output and caches (all rebuildable)
+node_modules/
+dist/
+target/
+src-tauri/gen/
+src-tauri/target/
+*.tsbuildinfo
+
+# Large local benchmark files (regenerate with scripts/gen_big_xlsx.py and the bench example)
+bench-data/
+
+# Packaging scratch
+TekSheet-*-windows-portable/
+TekSheet-*-windows-portable.zip
+TekSheet-*-SHA256SUMS.txt
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

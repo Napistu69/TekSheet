@@ -1,0 +1,98 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows (installer + portable zip)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - name: License audit (fails on GPL/AGPL/LGPL/SSPL, unknown, or a shipped licence outside the allow-list)
+        run: python scripts/license_audit.py
+      - name: Frontend type check, tests and build
+        run: |
+          npx tsc --noEmit
+          npm test
+          npm run build
+      - name: Rust tests (engine + app)
+        run: cargo test --workspace --locked
+      - name: Build installer
+        run: npx tauri build --bundles nsis
+      - name: Self-check (--diagnose)
+        shell: pwsh
+        run: |
+          $exe = "target/release/TekSheet.exe"
+          if (-not (Test-Path $exe)) { $exe = (Get-ChildItem target/release -Filter *.exe | Where-Object { $_.BaseName -ieq 'teksheet' } | Select-Object -First 1).FullName }
+          $p = Start-Process -FilePath $exe -ArgumentList '--diagnose' -Wait -PassThru -NoNewWindow
+          Get-Content "$env:TEMP/teksheet-diagnose.txt"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Installer, portable zip and checksums
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          New-Item -ItemType Directory release | Out-Null
+          $setup = "TekSheet_${v}_x64-setup.exe"
+          $built = Get-ChildItem target/release/bundle/nsis -Filter *-setup.exe | Select-Object -First 1
+          if (-not $built) { throw "NSIS installer not found" }
+          Copy-Item $built.FullName "release/$setup"
+          $dir = "TekSheet-$v-windows-portable"
+          New-Item -ItemType Directory $dir | Out-Null
+          $exe = "target/release/TekSheet.exe"
+          if (-not (Test-Path $exe)) { $exe = (Get-ChildItem target/release -Filter *.exe | Where-Object { $_.BaseName -ieq 'teksheet' } | Select-Object -First 1).FullName }
+          Copy-Item $exe "$dir/TekSheet.exe"
+          Copy-Item README.md, LICENSE, NOTICE, CHANGELOG.md $dir
+          Compress-Archive -Path $dir -DestinationPath "release/$dir.zip"
+          Push-Location release
+          $lines = Get-ChildItem -File | Sort-Object Name | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          Set-Content -Path "TekSheet-$v-SHA256SUMS.txt" -Value $lines -Encoding ascii
+          Get-Content "TekSheet-$v-SHA256SUMS.txt"
+          Pop-Location
+          foreach ($f in @($setup, "$dir.zip", "TekSheet-$v-SHA256SUMS.txt")) { if (-not (Test-Path "release/$f")) { throw "missing release/$f" } }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teksheet-windows
+          path: release/*
+
+  check:
+    name: Build check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cargo test --workspace --locked
+      - run: cargo build -p teksheet --locked
+      - name: Self-check (--diagnose)
+        run: ./target/debug/teksheet --diagnose
