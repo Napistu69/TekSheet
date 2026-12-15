@@ -19,9 +19,9 @@ export const THEMES: Record<string, { label: string; vars: ThemeVars }> = {
       gridLine: "rgba(217, 164, 65, 0.16)", header: "rgba(20, 10, 7, 0.55)", headerText: "#cdb9a8", selection: "rgba(217, 164, 65, 0.16)", cellBg: "rgba(12, 6, 4, 0.30)" },
   },
   jungle: {
-    // Text #FFFFFF, Accent #005500, Background #00AA00, Buttons #00FF7F, as deep forest-green glass.
+    // Text #FFFFFF, Accent #55FF00, Background #00AA00, Buttons #00FF7F, as deep forest-green glass.
     label: "Jungle",
-    vars: { bg1: "#002a00", bg2: "#005e00", bg3: "#00aa00", panel: "rgba(0, 24, 0, 0.30)", panelStrong: "rgba(0, 24, 0, 0.42)", border: "rgba(0, 255, 127, 0.30)", text: "#ffffff", muted: "#d2f2d2", accent: "#005500", accent2: "#00ff7f", button: "#00ff7f", buttonText: "#062b12", field: "rgba(0, 20, 0, 0.5)", light: false,
+    vars: { bg1: "#002a00", bg2: "#005e00", bg3: "#00aa00", panel: "rgba(0, 24, 0, 0.30)", panelStrong: "rgba(0, 24, 0, 0.42)", border: "rgba(0, 255, 127, 0.30)", text: "#ffffff", muted: "#d2f2d2", accent: "#55ff00", accent2: "#00ff7f", button: "#00ff7f", buttonText: "#062b12", field: "rgba(0, 20, 0, 0.5)", light: false,
       gridLine: "rgba(0, 255, 127, 0.16)", header: "rgba(0, 40, 0, 0.55)", headerText: "#d2f2d2", selection: "rgba(0, 255, 127, 0.14)", cellBg: "rgba(0, 20, 0, 0.34)" },
   },
 };

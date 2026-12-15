@@ -14,7 +14,7 @@ describe("themes", () => {
   });
   it("Jungle uses the exact requested colours", () => {
     const j = THEMES.jungle.vars;
-    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#005500", "#00aa00", "#00ff7f"]);
+    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#55ff00", "#00aa00", "#00ff7f"]);
     expect(contrastRatio(j.buttonText, j.button)).toBeGreaterThan(7);
   });
   it("custom colours sit on top of the preset and stay readable", () => {
