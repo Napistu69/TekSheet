@@ -3962,7 +3962,7 @@ dependencies = [
 
 [[package]]
 name = "teksheet"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3977,7 +3977,7 @@ dependencies = [
 
 [[package]]
 name = "teksheet-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chardetng",
  "chrono",

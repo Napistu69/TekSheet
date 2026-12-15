@@ -2,7 +2,7 @@
 
 All notable changes to TekSheet. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased (proposed 0.1.1)
+## [0.1.1] - 2026-12-15
 - No MPL-2.0 code ships: option-ext is replaced by an MIT version in patches/option-ext (as in TekWave 0.2); the licence audit now counts only what is compiled into the app, and scripts/test_no_mpl_shipped.py checks it.
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
 

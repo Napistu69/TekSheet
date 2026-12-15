@@ -35,7 +35,7 @@ export interface Api {
   writeClipboard(text: string): Promise<void>;
 }
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const REPO = "Napistu69/TekSheet";
 export const LINKS = { github: "https://github.com/Napistu69/TekSheet", overseer: "https://overseer.ae" };
 

@@ -14,9 +14,9 @@ TekSheet is a spreadsheet app for Windows (it also builds for macOS and Linux). 
 
 1. Go to the [Releases page](https://github.com/Napistu69/TekSheet/releases).
 2. Download one of these:
-   - **TekSheet_0.1.0_x64-setup.exe**: the installer. Later versions install over it and your shortcuts keep working.
-   - **TekSheet-0.1.0-windows-portable.zip**: no install. Unzip it anywhere and run `TekSheet.exe`.
-   - **TekSheet-0.1.0-SHA256SUMS.txt**: fingerprints, so you can check the download wasn't changed.
+   - **TekSheet_0.1.1_x64-setup.exe**: the installer. Later versions install over it and your shortcuts keep working.
+   - **TekSheet-0.1.1-windows-portable.zip**: no install. Unzip it anywhere and run `TekSheet.exe`.
+   - **TekSheet-0.1.1-SHA256SUMS.txt**: fingerprints, so you can check the download wasn't changed.
 3. Windows may say "Windows protected your PC" because the app isn't signed with a paid certificate. Click **More info → Run anyway**.
 
 TekSheet uses Microsoft Edge WebView2, which is already part of Windows 10 and 11. It looks sharp on 4K screens at any scaling (125%, 150%, 200%).
